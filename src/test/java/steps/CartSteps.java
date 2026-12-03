@@ -58,4 +58,9 @@ public class CartSteps {
     public void theUserAddsOfItToTheCart(int quantity) {
         new ProductDetailsPage(DriverFactory.getDriver()).addToCart(quantity);
     }
+
+    @Then("the cart is empty")
+    public void theCartIsEmpty() {
+
+    }
 }

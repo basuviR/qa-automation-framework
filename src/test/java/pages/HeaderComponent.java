@@ -7,25 +7,21 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-    public class HeaderComponent {
+public class HeaderComponent extends BasePage {
 
-        // fields
-        private final WebDriver driver;
-        private final WebDriverWait wait;
 
-        // locators
-        private final By cartLink =
-                By.xpath("//ul[contains(@class,'nav')]//a[@href='/view_cart']");
+    // locators
+    private final By cartLink =
+            By.xpath("//ul[contains(@class,'nav')]//a[@href='/view_cart']");
 
-        // constructor
-        public HeaderComponent(WebDriver driver) {
-            this.driver = driver;
-            this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        }
-
-        // actions
-        public void openCart() {
-            wait.until(ExpectedConditions.elementToBeClickable(cartLink)).click();
-        }
+    // constructor
+    public HeaderComponent(WebDriver driver) {
+        super(driver);
     }
+
+    // actions
+    public void openCart() {
+        wait.until(ExpectedConditions.elementToBeClickable(cartLink)).click();
+    }
+}
 

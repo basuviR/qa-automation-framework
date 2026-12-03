@@ -7,19 +7,15 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class CartPopupComponent {
+public class CartPopupComponent extends BasePage {
 
-
-    private final WebDriver driver;
-    private final WebDriverWait wait;
 
     private final By cartPopup = By.xpath("//div[contains(@class,'modal-content')]");
     private final By continueShoppingButton =
             By.xpath("//div[contains(@class,'modal-content')]//button[contains(@class,'close-modal')]");
 
     public CartPopupComponent(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        super(driver);
     }
 
 

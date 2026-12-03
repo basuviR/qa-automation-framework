@@ -8,22 +8,20 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class ProductDetailsPage {
+public class ProductDetailsPage extends BasePage {
 
     // ---------- fields ----------
-    private final WebDriver driver;
-    private final WebDriverWait wait;
+
     private final By quantityBox = By.xpath("//input[@id='quantity']");
     private final By addToCartButton =
             By.xpath("//div[contains(@class,'product-information')]//button[contains(.,'Add to cart')]");
 
-   private final By name = By.cssSelector(".product-information h2");
+    private final By name = By.cssSelector(".product-information h2");
     private final By price = By.cssSelector(".product-information span span");
 
     // ---------- constructor ----------
     public ProductDetailsPage(WebDriver driver) {
-        this.driver = driver;
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        super(driver);
     }
 
     // ---------- getters ----------
@@ -52,7 +50,7 @@ public class ProductDetailsPage {
     }
 
 
-   // ---- add to the actions ----
+    // ---- add to the actions ----
     public void addToCart(int quantity) {
         // 1. set the quantity
         WebElement box = wait.until(ExpectedConditions.visibilityOfElementLocated(quantityBox));
@@ -60,7 +58,7 @@ public class ProductDetailsPage {
         box.sendKeys(String.valueOf(quantity));
 
         // 2. click Add to cart
-           wait.until(ExpectedConditions.elementToBeClickable(addToCartButton)).click();
+        wait.until(ExpectedConditions.elementToBeClickable(addToCartButton)).click();
 
         // 3. close the popup
         new CartPopupComponent(driver).continueShopping();

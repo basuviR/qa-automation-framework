@@ -9,10 +9,9 @@ import utils.ConfigReader;
 
 import java.time.Duration;
 
-public class LoginPage {
+public class LoginPage extends BasePage{
 
-    private final WebDriver driver;
-    private final WebDriverWait wait;
+
 
     private final By emailInput = By.cssSelector("[data-qa='login-email']");
     private final By passwordInput = By.cssSelector("[data-qa='login-password']");
@@ -22,8 +21,8 @@ public class LoginPage {
     private final By logoutLink=By.cssSelector("a[href='/logout']");
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+         super(driver);
+
     }
 
     public void open() {
