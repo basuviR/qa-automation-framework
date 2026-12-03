@@ -52,4 +52,9 @@ public abstract class BasePage {
         }
     return lines;
     }
+
+    protected void waitForPageLoad() {
+        wait.until(d -> ((JavascriptExecutor) d)
+                .executeScript("return document.readyState").equals("complete"));
+    }
 }

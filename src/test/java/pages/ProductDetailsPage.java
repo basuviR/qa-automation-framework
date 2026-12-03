@@ -52,6 +52,8 @@ public class ProductDetailsPage extends BasePage {
 
     // ---- add to the actions ----
     public void addToCart(int quantity) {
+        waitForPageLoad();
+
         // 1. set the quantity
         WebElement box = wait.until(ExpectedConditions.visibilityOfElementLocated(quantityBox));
         box.clear();
@@ -62,10 +64,9 @@ public class ProductDetailsPage extends BasePage {
 
         // 3. close the popup
         new CartPopupComponent(driver).continueShopping();
-
     }
 
-    // ---------- private helpers ----------
+
     private By detailLine(String label) {
         return By.xpath("//div[@class='product-information']/p[contains(., '" + label + "')]");
     }

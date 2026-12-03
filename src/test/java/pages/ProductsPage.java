@@ -25,7 +25,8 @@ public class ProductsPage extends BasePage {
     private final String overlayAddToCartXpath =
             "//div[contains(@class,'product-image-wrapper')][.//p[text()='%s']]"
                     + "//div[contains(@class,'product-overlay')]//a[contains(@class,'add-to-cart')]";
-
+    private final String productInfoAddToCartXpath =
+            "//div[contains(@class,'productinfo')][p[text()='%s']]//a[contains(@class,'add-to-cart')]";
 
     public ProductsPage(WebDriver driver) {
         super(driver);
@@ -73,23 +74,20 @@ public class ProductsPage extends BasePage {
     }
 
 
-    public void addToCart(String productName) {
-        By card = By.xpath(String.format(cardXpath, productName));
-        By addToCartButton = By.xpath(String.format(overlayAddToCartXpath, productName));
 
-        // 1. find the card and scroll it to the middle of the screen
-        WebElement cardElement = wait.until(ExpectedConditions.visibilityOfElementLocated(card));
-        ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].scrollIntoView({block: 'center'});", cardElement);
+        public void addToCart(String productName) {
+            waitForPageLoad();
+            By addToCartButton = By.xpath(String.format(productInfoAddToCartXpath, productName));
 
-        // 2. hover, so the overlay appears
-        new Actions(driver).moveToElement(cardElement).perform();
+            // 1. find the grey Add to cart button on the product's card
+            WebElement button = wait.until(ExpectedConditions.visibilityOfElementLocated(addToCartButton));
 
-        // 3. wait until the overlay button is clickable, then click
-        wait.until(ExpectedConditions.elementToBeClickable(addToCartButton)).click();
+            // 2. click it with JavaScript: no hover, so no sliding overlay to miss
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
 
-        // 4. close the popup
-        new CartPopupComponent(driver).continueShopping();
+            // 3. close the popup (this still proves the site reacted)
+            new CartPopupComponent(driver).continueShopping();
+        }
 
-    }
+
 }
