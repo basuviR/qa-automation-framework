@@ -106,6 +106,11 @@ public class CartPage extends BasePage {
         return isVisible(emptyCartMessage);
     }
 
+    public boolean isProceedToCheckoutShown() {
+        List<WebElement> buttons = driver.findElements(proceedToCheckoutButton);
+        return !buttons.isEmpty() && buttons.get(0).isDisplayed();
+    }
+
     private int toNumber(String text) {
         return Integer.parseInt(text.replaceAll("[^0-9]", ""));
     }

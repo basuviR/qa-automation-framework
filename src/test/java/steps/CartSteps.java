@@ -1,5 +1,7 @@
 package steps;
 
+
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
@@ -8,6 +10,8 @@ import pages.HeaderComponent;
 import pages.ProductDetailsPage;
 import pages.ProductsPage;
 import utils.DriverFactory;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 
 public class CartSteps {
@@ -45,7 +49,18 @@ public class CartSteps {
 
     @When("the user removes the {string} from the cart")
     public void theUserRemovesFromTheCart(String productName) {
-        cartPage.removeProduct(productName);// call cartPage.removeProduct
+        cartPage.removeProduct(productName);
+    }
+
+
+    @When("the user adds {int} of it to the cart")
+    public void theUserAddsOfItToTheCart(int quantity) {
+        new ProductDetailsPage(DriverFactory.getDriver()).addToCart(quantity);
+    }
+
+    @And("there is no {string} button")
+    public void thereIsNoButton(String buttonName) {
+        assertFalse(cartPage.isProceedToCheckoutShown(), "'" + buttonName + "' should not show on an empty cart");
     }
 
     @Then("the cart shows the message {string}")
@@ -53,14 +68,5 @@ public class CartSteps {
         String actualMessage = cartPage.getEmptyCartMessage();
         Assertions.assertTrue(actualMessage.contains(expectedMessage),
                 "Expected message to contain '" + expectedMessage + "' but it was '" + actualMessage + "'");
-    }
-    @When("the user adds {int} of it to the cart")
-    public void theUserAddsOfItToTheCart(int quantity) {
-        new ProductDetailsPage(DriverFactory.getDriver()).addToCart(quantity);
-    }
-
-    @Then("the cart is empty")
-    public void theCartIsEmpty() {
-
     }
 }
