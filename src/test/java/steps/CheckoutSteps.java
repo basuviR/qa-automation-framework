@@ -1,6 +1,5 @@
 package steps;
 
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -78,7 +77,7 @@ public class CheckoutSteps {
 
     @Then("a message confirms the order was placed")
     public void aMessageConfirmsTheOrderWasPlaced() {
-        assertTrue(confirmationPage.isShown(), "Order Placed! message not shown");
+        assertTrue(confirmationPage.waitUntilShown(), "Order Placed! message not shown");
     }
 
     @Then("the cart is empty after the order")
@@ -87,10 +86,30 @@ public class CheckoutSteps {
         assertTrue(cartPage.isEmpty(), "Cart is not empty after the order");
     }
 
+    @When("the user confirms payment without entering card details")
+    public void theUserConfirmsPaymentWithoutEnteringCardDetails() {
+        paymentPage.clickPay();
+
+    }
+
+    @Then("the payment page is still shown")
+    public void thePaymentPageIsStillShown() {
+
+        assertTrue(paymentPage.isShown(), "Expected to stay on Payment Page, but it moved on");
+    }
+
+    @And("the Name on Card field asks to be filled in")
+    public void theNameOnCardFieldAsksToBeFilledIn() {
+        assertFalse(paymentPage.getNameOnCardValidationMessage().isEmpty(), "Expected a 'please fill in' message on Name on Card, but there was none");
+    }
+
+    @And("no order confirmation is shown")
+    public void noOrderConfirmationIsShown() {
+        assertFalse(new OrderConfirmationPage(driver).isShownWithoutWaiting(), "Order placed! Eventhough the card fields were empty");
+    }
+
 
     private int toNumber(String text) {
         return Integer.parseInt(text.replaceAll("[^0-9]", ""));
     }
-
-
 }
