@@ -88,6 +88,9 @@ public class CartPage extends BasePage {
     }
 
     public void emptyCart() {
+
+        wait.until(ExpectedConditions.urlContains("view_cart"));
+        waitForPageLoad();
         List<WebElement> rows = driver.findElements(cartRows);
 
         while (!rows.isEmpty()) {

@@ -22,6 +22,7 @@ public class LoginSteps {
     public void theUserLogsInWithValidCredentials() {
 
         loginPage.login(ConfigReader.get("testEmail"), ConfigReader.get("testPassword"));
+        Assertions.assertTrue(loginPage.isLoggedIn(),"Logged is not shown.Is the site overloaded,or are the credentials wrong?");
     }
 
     @Then("the user sees their name in the header")
