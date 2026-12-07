@@ -12,6 +12,7 @@ public class PaymentPage extends BasePage {
     private final By expiryMonth = By.xpath("//input[@data-qa='expiry-month']");
     private final By expiryYear = By.xpath("//input[@data-qa='expiry-year']");
     private final By payButton = By.xpath("//button[@data-qa='pay-button']");
+    private PaymentPage paymentPage;
 
     public PaymentPage(WebDriver driver) {
         super(driver);
@@ -30,6 +31,16 @@ public class PaymentPage extends BasePage {
         clickWhenReady(payButton);
         return new OrderConfirmationPage(driver);
     }
+
+    public void clickPay() {
+        clickWhenReady(payButton);
+    }
+
+    public String getNameOnCardValidationMessage() {
+        return driver.findElement(nameOnCard).getDomProperty("validationMessage");
+    }
+
+
 
     private void type(By locator, String text) {
         var field = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));

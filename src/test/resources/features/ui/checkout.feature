@@ -1,4 +1,4 @@
-@ui @wip
+@ui
 Feature: Checkout
   As a shopper
   I want to review my order and pay for it
@@ -52,7 +52,7 @@ Feature: Checkout
     And the user's cart is empty
     And the user is on the products page
     And the user adds "Blue Top" to the cart
-    When the user proceeds to checkout from the cart
+    And the user proceeds to checkout from the cart
     And the user places the order
     When the user confirms payment without entering card details
     Then the payment page is still shown
