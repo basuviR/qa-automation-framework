@@ -53,4 +53,43 @@ public class ProductsApiSteps {
             assertTrue(price !=null && price.toString().startsWith("Rs."),"Product " + id + " has missing or invalid price");
         }
     }
+
+    @When("the user searches the products API for {string}")
+    public void theUserSearchesTheProductsAPIFor(String itemName) {
+        response=productsClient.searchProducts(itemName);
+    }
+
+    @And("every product's name or category contains {string}")
+    public void everyProductNameOrCategoryContains(String itemName) {
+        List<String> names =response.jsonPath().getList("products.name");
+        List<String> categories = response.jsonPath().getList("products.category.category");
+        String word = itemName.toLowerCase();
+
+        for(int i=0;i<names.size();i++){
+           String name=names.get(i).toLowerCase();
+           String category=categories.get(i).toLowerCase();
+            assertTrue((name.contains(word)|| (category.contains(word))) ,
+                    "Product '" + names.get(i) + "' has '" + itemName + "' in neither its name nor its category ('" + categories.get(i) + "')");
+
+            }
+        }
+
+    @When("the user searches the products API without a search word")
+    public void theUserSearchesTheProductsAPIWithoutASearchWord() {
+        response=productsClient.searchProductsWithoutWord();
+    }
+
+    @And("the message is {string}")
+    public void theMessageIs(String expectedMessage) {
+        String actualMessage=response.jsonPath().getString("message");
+        assertEquals(expectedMessage,actualMessage,"Wrong message in the response body");
+    }
+
+    @When("the user requests all products with an unsupported method")
+    public void theUserRequestsAllProductsWithAnUnsupportedMethod() {
+        response=productsClient.postToProductsList();
+    }
 }
+
+
+
