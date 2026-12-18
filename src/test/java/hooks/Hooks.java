@@ -12,12 +12,12 @@ import utils.DriverFactory;
 
 public class Hooks {
 
-    @Before
+    @Before("@ui")
     public void setUp() {
         DriverFactory.getDriver();
     }
 
-    @After
+    @After("@ui")
     public void tearDown(Scenario scenario) {
         if (scenario.isFailed()) {
             byte[] screenshot = ((TakesScreenshot) DriverFactory.getDriver()).getScreenshotAs(OutputType.BYTES);
